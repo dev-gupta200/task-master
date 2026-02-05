@@ -208,7 +208,9 @@ The built files will be in the `frontend/dist` directory.
 - Change the `JWT_SECRET` in production to a strong, random string
 - Never commit `.env` files to version control
 - Use HTTPS in production
-- Implement rate limiting for API endpoints
+- **Rate limiting is enabled** for API endpoints:
+  - Auth routes (login/register): 5 requests per 15 minutes per IP (prevents brute-force attacks)
+  - Task routes: 100 requests per 15 minutes per IP
 - Add input sanitization for enhanced security
 
 ## License
