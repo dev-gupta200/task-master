@@ -4,6 +4,7 @@ import dotenv from 'dotenv';
 import { connectDB } from './config/db';
 import authRoutes from './routes/auth';
 import taskRoutes from './routes/tasks';
+import { apiLimiter, authLimiter } from './middleware/rateLimiter';
 
 // Load environment variables
 dotenv.config();
@@ -16,9 +17,11 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
-// Routes
-app.use('/api/auth', authRoutes);
-app.use('/api/tasks', taskRoutes);
+// Routes with rate limiting
+// Auth routes have stricter rate limiting to prevent brute-force attacks
+app.use('/api/auth', authLimiter, authRoutes);
+// Task routes use general API rate limiting
+app.use('/api/tasks', apiLimiter, taskRoutes);
 
 // Health check route
 app.get('/api/health', (req, res) => {
